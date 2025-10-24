@@ -1,0 +1,42 @@
+[
+  {
+    "question": "What are the benefits of exercise?",
+    "answer": "Regular exercise improves cardiovascular health, strengthens muscles and bones, boosts mood, reduces stress, improves sleep quality, helps with weight management, and reduces the risk of chronic diseases."
+  },
+  {
+    "question": "How much water should I drink daily?",
+    "answer": "The general recommendation is 8 glasses (64 ounces) of water per day, but individual needs vary based on activity level, climate, and health status. Listen to your body's thirst signals."
+  },
+  {
+    "question": "What foods are good for heart health?",
+    "answer": "Heart-healthy foods include fatty fish (salmon, mackerel), nuts, seeds, whole grains, fruits, vegetables, olive oil, and foods rich in omega-3 fatty acids. Limit processed foods and trans fats."
+  },
+  {
+    "question": "How much sleep do I need?",
+    "answer": "Adults typically need 7-9 hours of sleep per night. Children and teenagers need more (8-12 hours depending on age). Quality sleep is essential for physical and mental health."
+  },
+  {
+    "question": "What are the symptoms of stress?",
+    "answer": "Stress symptoms include headaches, muscle tension, fatigue, sleep problems, anxiety, irritability, difficulty concentrating, and changes in appetite. Chronic stress can lead to serious health issues."
+  },
+  {
+    "question": "How can I improve my immune system?",
+    "answer": "Boost your immune system by eating a balanced diet rich in fruits and vegetables, getting regular exercise, maintaining a healthy weight, getting adequate sleep, managing stress, and avoiding smoking."
+  },
+  {
+    "question": "What is a healthy diet?",
+    "answer": "A healthy diet includes plenty of fruits and vegetables, whole grains, lean proteins, healthy fats, and limited processed foods, added sugars, and excessive sodium."
+  },
+  {
+    "question": "How often should I exercise?",
+    "answer": "The CDC recommends at least 150 minutes of moderate-intensity aerobic activity or 75 minutes of vigorous activity per week, plus muscle-strengthening activities on 2 or more days."
+  },
+  {
+    "question": "What are the warning signs of depression?",
+    "answer": "Warning signs include persistent sadness, loss of interest in activities, changes in appetite or sleep, fatigue, difficulty concentrating, feelings of worthlessness, and thoughts of self-harm."
+  },
+  {
+    "question": "How can I reduce anxiety naturally?",
+    "answer": "Natural anxiety reduction techniques include deep breathing exercises, meditation, regular exercise, adequate sleep, limiting caffeine, staying connected with others, and practicing mindfulness."
+  }
+]

@@ -1,0 +1,42 @@
+[
+  {
+    "question": "How do I make pasta?",
+    "answer": "To make pasta, bring a large pot of salted water to boil, add pasta and cook according to package directions (usually 8-12 minutes), then drain and serve with your favorite sauce."
+  },
+  {
+    "question": "What is the best way to cook rice?",
+    "answer": "For perfect rice, use a 2:1 ratio of water to rice. Bring water to boil, add rice, cover and simmer on low heat for 18-20 minutes, then let it rest for 5 minutes before fluffing with a fork."
+  },
+  {
+    "question": "How do I make scrambled eggs?",
+    "answer": "Beat eggs with a little salt and pepper, heat butter in a pan over medium heat, pour in eggs and gently stir with a spatula until they're just set and still slightly creamy."
+  },
+  {
+    "question": "What temperature should I cook chicken at?",
+    "answer": "Cook chicken to an internal temperature of 165°F (74°C). Use a meat thermometer to check. For oven cooking, typically 375-400°F for 20-30 minutes depending on size."
+  },
+  {
+    "question": "How do I make bread?",
+    "answer": "Basic bread requires flour, water, yeast, and salt. Mix ingredients, knead for 10 minutes, let rise for 1-2 hours, shape, rise again, then bake at 400°F for 30-40 minutes until golden."
+  },
+  {
+    "question": "What spices go well with vegetables?",
+    "answer": "Common vegetable spices include garlic, onion powder, oregano, thyme, rosemary, paprika, cumin, and herbs like basil and parsley. Start with small amounts and taste as you go."
+  },
+  {
+    "question": "How do I make soup?",
+    "answer": "Start with aromatics (onions, garlic), add vegetables, pour in broth, season with herbs and spices, simmer for 20-30 minutes, and blend if desired for a smooth texture."
+  },
+  {
+    "question": "What's the difference between baking and roasting?",
+    "answer": "Baking typically refers to cooking breads, pastries, and casseroles, while roasting usually means cooking meat or vegetables at high temperatures to create a crispy exterior."
+  },
+  {
+    "question": "How do I store fresh herbs?",
+    "answer": "For leafy herbs like basil and parsley, store in water like flowers. For hardier herbs like rosemary and thyme, wrap in damp paper towels and store in the refrigerator."
+  },
+  {
+    "question": "What's a good substitute for eggs in baking?",
+    "answer": "Common egg substitutes include applesauce (1/4 cup per egg), mashed banana (1/4 cup per egg), flax eggs (1 tbsp ground flaxseed + 3 tbsp water), or commercial egg replacers."
+  }
+]
