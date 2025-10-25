@@ -13,7 +13,7 @@ class VoiceAgent {
         this.textInput = document.getElementById('textInput');
         this.textBtn = document.getElementById('textBtn');
         this.recordingIndicator = document.getElementById('recordingIndicator');
-        this.responseContainer = document.getElementById('responseContainer');
+        this.chatMessages = document.getElementById('chatMessages');
         this.confidenceMeter = document.getElementById('confidenceMeter');
         this.confidenceFill = document.getElementById('confidenceFill');
         this.confidenceText = document.getElementById('confidenceText');
@@ -29,6 +29,7 @@ class VoiceAgent {
         this.currentUtterance = null;
         this.currentTopic = 'ai';
         this.currentLanguage = 'english';
+        this.conversationHistory = [];
     }
 
     bindEvents() {
@@ -227,6 +228,8 @@ class VoiceAgent {
     }
 
     async processTextQuery(query) {
+        // Add user message to chat
+        this.addMessageToChat(query, 'user');
         this.showLoading();
 
         try {
@@ -252,10 +255,15 @@ class VoiceAgent {
     }
 
     displayResponse(text, confidence) {
-        this.responseContainer.innerHTML = `
-            <div class="response-text">${text}</div>
-        `;
-
+        // Remove loading message if it exists
+        if (this.currentLoadingMessage) {
+            this.currentLoadingMessage.remove();
+            this.currentLoadingMessage = null;
+        }
+        
+        // Add bot message to chat
+        this.addMessageToChat(text, 'bot', confidence);
+        
         if (confidence !== undefined) {
             this.confidenceMeter.style.display = 'flex';
             this.confidenceFill.style.width = `${confidence * 100}%`;
@@ -264,6 +272,40 @@ class VoiceAgent {
 
         this.speakBtn.style.display = 'inline-flex';
         this.speakBtn.setAttribute('data-text', text);
+    }
+
+    addMessageToChat(text, sender, confidence = null) {
+        const messageDiv = document.createElement('div');
+        messageDiv.className = `message ${sender}-message`;
+        
+        const avatar = sender === 'user' ? 'fas fa-user' : 'fas fa-robot';
+        const currentTime = new Date().toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'});
+        
+        messageDiv.innerHTML = `
+            <div class="message-avatar">
+                <i class="${avatar}"></i>
+            </div>
+            <div class="message-content">
+                <div class="message-text">${text}</div>
+                <div class="message-time">${currentTime}</div>
+            </div>
+        `;
+        
+        this.chatMessages.appendChild(messageDiv);
+        this.scrollToBottom();
+        
+        // Store in conversation history
+        this.conversationHistory.push({
+            sender: sender,
+            text: text,
+            timestamp: new Date().toISOString(),
+            confidence: confidence
+        });
+    }
+
+    scrollToBottom() {
+        const chatContainer = document.getElementById('chatContainer');
+        chatContainer.scrollTop = chatContainer.scrollHeight;
     }
 
     async speakResponse() {
@@ -364,14 +406,26 @@ class VoiceAgent {
         // Stop any ongoing speech
         this.stopSpeaking();
         
-        this.responseContainer.innerHTML = `
-            <div class="welcome-message">
-                <i class="fas fa-comments"></i>
-                <h3>Welcome!</h3>
-                <p>I'm your AI assistant. You can ask me questions about artificial intelligence, machine learning, and related topics.</p>
-                <p>Try asking: "What is artificial intelligence?" or click the microphone to speak!</p>
+        // Clear chat and add welcome message
+        this.chatMessages.innerHTML = `
+            <div class="message bot-message">
+                <div class="message-avatar">
+                    <i class="fas fa-robot"></i>
+                </div>
+                <div class="message-content">
+                    <div class="message-text">
+                        <i class="fas fa-comments"></i>
+                        <h3>Welcome!</h3>
+                        <p>I'm your AI assistant. You can ask me questions about artificial intelligence, machine learning, and related topics.</p>
+                        <p>Try asking: "What is artificial intelligence?" or click the microphone to speak!</p>
+                    </div>
+                </div>
             </div>
         `;
+        
+        // Clear conversation history
+        this.conversationHistory = [];
+        
         this.confidenceMeter.style.display = 'none';
         this.speakBtn.style.display = 'none';
         this.stopBtn.style.display = 'none';
@@ -390,7 +444,7 @@ class VoiceAgent {
 
             if (data.success) {
                 this.showTopicChangeMessage('Conversation history cleared');
-                // Clear the current response display
+                // Clear the chat and reset conversation history
                 this.clearResponse();
             } else {
                 this.showError(data.error || 'Failed to clear conversation');
@@ -402,23 +456,41 @@ class VoiceAgent {
     }
 
     showLoading() {
-        this.responseContainer.innerHTML = `
-            <div style="text-align: center; padding: 40px;">
-                <div class="loading"></div>
-                <p style="margin-top: 15px; color: #666;">Processing your request...</p>
+        // Add loading message to chat
+        const loadingDiv = document.createElement('div');
+        loadingDiv.className = 'message bot-message loading-message';
+        loadingDiv.innerHTML = `
+            <div class="message-avatar">
+                <i class="fas fa-robot"></i>
+            </div>
+            <div class="message-content">
+                <div class="message-text">
+                    <div class="loading"></div>
+                    <span style="margin-left: 10px;">Processing your request...</span>
+                </div>
             </div>
         `;
+        
+        this.chatMessages.appendChild(loadingDiv);
+        this.scrollToBottom();
+        
+        // Store reference to remove later
+        this.currentLoadingMessage = loadingDiv;
+        
         this.confidenceMeter.style.display = 'none';
         this.speakBtn.style.display = 'none';
     }
 
     showError(message) {
-        this.responseContainer.innerHTML = `
-            <div style="color: #ff4757; text-align: center; padding: 20px;">
-                <i class="fas fa-exclamation-triangle" style="font-size: 2rem; margin-bottom: 10px;"></i>
-                <p>${message}</p>
-            </div>
-        `;
+        // Remove loading message if it exists
+        if (this.currentLoadingMessage) {
+            this.currentLoadingMessage.remove();
+            this.currentLoadingMessage = null;
+        }
+        
+        // Add error message to chat
+        this.addMessageToChat(`<i class="fas fa-exclamation-triangle"></i> ${message}`, 'bot');
+        
         this.confidenceMeter.style.display = 'none';
         this.speakBtn.style.display = 'none';
     }
@@ -455,6 +527,9 @@ class VoiceAgent {
                 this.currentTopic = selectedTopic;
                 this.displaySampleQuestions(data.questions.slice(0, 6));
                 this.updateWelcomeMessage(data.topic_name);
+                
+                // Clear conversation when topic changes
+                this.clearResponse();
                 
                 // Show success message
                 this.showTopicChangeMessage(`Switched to ${data.topic_name}`);
@@ -532,6 +607,9 @@ class VoiceAgent {
                 if (data.questions) {
                     this.displaySampleQuestions(data.questions.slice(0, 6));
                 }
+                
+                // Clear conversation when language changes
+                this.clearResponse();
                 
                 // Show success message
                 this.showTopicChangeMessage(`Switched to ${data.language_name}`);

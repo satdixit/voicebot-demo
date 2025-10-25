@@ -181,6 +181,31 @@ class ConversationManager:
         
         return context_prompt
     
+    def build_full_context_prompt(self, current_question: str, conversation_history: List[Dict], language: str, topic: str) -> str:
+        """Build full context prompt from entire conversation history"""
+        if not conversation_history:
+            return current_question
+        
+        # Build conversation context
+        context_text = ""
+        for interaction in conversation_history:
+            context_text += f"User: {interaction['user_input']}\n"
+            context_text += f"Assistant: {interaction['bot_response']}\n\n"
+        
+        # Add current question
+        context_text += f"User: {current_question}\n"
+        
+        if language == 'hindi':
+            context_prompt = f"""पूरी बातचीत का संदर्भ:
+{context_text}
+उपरोक्त पूरी बातचीत को ध्यान में रखते हुए वर्तमान प्रश्न का उत्तर दें। बातचीत के संदर्भ को बनाए रखें और प्राकृतिक रूप से जवाब दें।"""
+        else:
+            context_prompt = f"""Full conversation context:
+{context_text}
+Please answer the current question considering the entire conversation context above. Maintain conversational flow and respond naturally."""
+        
+        return context_prompt
+    
     def should_use_confidence_threshold(self, confidence: float, threshold: float = 0.8) -> bool:
         """Check if confidence meets the threshold"""
         return confidence >= threshold

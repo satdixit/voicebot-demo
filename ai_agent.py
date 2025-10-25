@@ -133,13 +133,15 @@ class AIAgent:
         
         # Try LLM first for dynamic responses with conversation context
         try:
-            # Get contextual prompt if this is a follow-up question
-            if self.conversation_manager.is_follow_up_question(user_query):
-                context_prompt = self.conversation_manager.get_contextual_prompt(
-                    user_query, self.current_language, self.current_topic
+            # Get full conversation history for context
+            conversation_history = self.conversation_manager.get_recent_context(10)  # Get last 10 interactions
+            
+            if conversation_history:
+                # Build context from conversation history
+                context_prompt = self.conversation_manager.build_full_context_prompt(
+                    user_query, conversation_history, self.current_language, self.current_topic
                 )
-                # Use context in LLM generation
-                enhanced_query = f"{context_prompt}\n\nUser: {user_query}"
+                enhanced_query = context_prompt
             else:
                 enhanced_query = user_query
             
@@ -275,6 +277,8 @@ class AIAgent:
         """Set the current topic and load appropriate question bank"""
         if topic in self.get_available_topics():
             self.current_topic = topic
+            # Clear conversation history when topic changes
+            self.conversation_manager.clear_history()
             return self.load_question_bank_for_topic(topic)
         return False
     
@@ -282,6 +286,8 @@ class AIAgent:
         """Set the current language and reload question bank"""
         if language in self.get_available_languages():
             self.current_language = language
+            # Clear conversation history when language changes
+            self.conversation_manager.clear_history()
             # Reload question bank for current topic with new language
             return self.load_question_bank_for_topic(self.current_topic)
         return False

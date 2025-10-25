@@ -18,43 +18,43 @@ class LLMManager:
         self.model_configs = {
             'ai': {
                 'english': {
-                    'model_name': None,  # Disable LLM for English temporarily to avoid network issues
+                    'model_name': None,  # Disable LLM, use question bank for better responses
                     'model_type': 'generation',
                     'max_length': 100,
                     'temperature': 0.7
                 },
                 'hindi': {
-                    'model_name': None,  # Disable LLM for Hindi, use question bank only
+                    'model_name': None,  # Disable LLM, use question bank for better responses
                     'model_type': 'generation',
-                    'max_length': 100,
+                    'max_length': 80,
                     'temperature': 0.7
                 }
             },
             'cooking': {
                 'english': {
-                    'model_name': None,  # Disable LLM for English temporarily to avoid network issues
+                    'model_name': None,  # Disable LLM, use question bank for better responses
                     'model_type': 'generation',
                     'max_length': 100,
                     'temperature': 0.6
                 },
                 'hindi': {
-                    'model_name': None,  # Disable LLM for Hindi, use question bank only
+                    'model_name': None,  # Disable LLM, use question bank for better responses
                     'model_type': 'generation',
-                    'max_length': 100,
+                    'max_length': 80,
                     'temperature': 0.6
                 }
             },
             'health': {
                 'english': {
-                    'model_name': None,  # Disable LLM for English temporarily to avoid network issues
+                    'model_name': None,  # Disable LLM, use question bank for better responses
                     'model_type': 'generation',
                     'max_length': 100,
                     'temperature': 0.5
                 },
                 'hindi': {
-                    'model_name': None,  # Disable LLM for Hindi, use question bank only
+                    'model_name': None,  # Disable LLM, use question bank for better responses
                     'model_type': 'generation',
-                    'max_length': 100,
+                    'max_length': 80,
                     'temperature': 0.5
                 }
             }
@@ -63,15 +63,15 @@ class LLMManager:
         # Fallback models for when specific models aren't available
         self.fallback_models = {
             'english': {
-                'model_name': None,  # Disable LLM for English temporarily to avoid network issues
+                'model_name': None,  # Disable fallback too
                 'model_type': 'generation',
-                'max_length': 100,
+                'max_length': 80,
                 'temperature': 0.7
             },
             'hindi': {
-                'model_name': None,  # Disable LLM for Hindi fallback too
+                'model_name': None,  # Disable fallback too
                 'model_type': 'generation',
-                'max_length': 80,
+                'max_length': 60,
                 'temperature': 0.7
             }
         }
@@ -167,20 +167,22 @@ class LLMManager:
             # Create context based on topic
             context = self.get_context_for_topic(topic, language)
             
-            # Prepare input
+            # Prepare input with better formatting
             if config['model_type'] == 'dialogue':
-                input_text = f"{context}\nHuman: {question}\nAssistant:"
+                input_text = f"Human: {question}\nAssistant:"
             else:
-                input_text = f"{context}\nप्रश्न: {question}\nउत्तर:" if language == 'hindi' else f"{context}\nQuestion: {question}\nAnswer:"
+                input_text = f"Question: {question}\nAnswer:"
             
-            # Generate response
+            # Generate response with better parameters
             response = self.pipelines[model_key](
                 input_text,
-                max_length=len(input_text.split()) + config['max_length'],
+                max_new_tokens=config['max_length'],
                 temperature=config['temperature'],
                 do_sample=True,
                 pad_token_id=self.tokenizers[model_key].eos_token_id,
-                num_return_sequences=1
+                num_return_sequences=1,
+                repetition_penalty=1.1,
+                no_repeat_ngram_size=2
             )
             
             # Extract generated text
@@ -217,20 +219,20 @@ class LLMManager:
         """Get context prompt for specific topic and language"""
         contexts = {
             'ai': {
-                'english': "You are a friendly AI expert assistant having a natural conversation. Provide helpful, accurate information about artificial intelligence, machine learning, and related technologies. Be conversational, ask follow-up questions when appropriate, and maintain context from previous interactions.",
-                'hindi': "आप एक मित्रवत AI विशेषज्ञ सहायक हैं जो प्राकृतिक बातचीत कर रहे हैं। कृत्रिम बुद्धिमत्ता, मशीन लर्निंग और संबंधित तकनीकों के बारे में मददगार, सटीक जानकारी प्रदान करें। बातचीत की शैली में रहें, उचित समय पर अनुवर्ती प्रश्न पूछें, और पिछली बातचीत का संदर्भ बनाए रखें।"
+                'english': "You are a helpful AI assistant. Answer questions about artificial intelligence, machine learning, and technology in a friendly, conversational way.",
+                'hindi': "आप एक मददगार AI सहायक हैं। कृत्रिम बुद्धिमत्ता, मशीन लर्निंग और तकनीक के बारे में प्रश्नों का उत्तर दें।"
             },
             'cooking': {
-                'english': "You are a friendly cooking expert assistant having a natural conversation. Provide helpful cooking tips, recipes, and kitchen advice. Be conversational, ask follow-up questions about preferences, and maintain context from previous cooking discussions.",
-                'hindi': "आप एक मित्रवत खाना पकाने के विशेषज्ञ सहायक हैं जो प्राकृतिक बातचीत कर रहे हैं। मददगार खाना पकाने के सुझाव, व्यंजन और रसोई की सलाह प्रदान करें। बातचीत की शैली में रहें, पसंद के बारे में अनुवर्ती प्रश्न पूछें, और पिछली खाना पकाने की चर्चाओं का संदर्भ बनाए रखें।"
+                'english': "You are a helpful cooking assistant. Provide cooking tips, recipes, and kitchen advice in a friendly, conversational way.",
+                'hindi': "आप एक मददगार खाना पकाने का सहायक हैं। खाना पकाने के सुझाव, व्यंजन और रसोई की सलाह दें।"
             },
             'health': {
-                'english': "You are a friendly health and wellness expert assistant having a natural conversation. Provide helpful health advice, fitness tips, and wellness information. Be conversational, ask follow-up questions about lifestyle, and maintain context from previous health discussions.",
-                'hindi': "आप एक मित्रवत स्वास्थ्य और कल्याण विशेषज्ञ सहायक हैं जो प्राकृतिक बातचीत कर रहे हैं। मददगार स्वास्थ्य सलाह, फिटनेस सुझाव और कल्याण जानकारी प्रदान करें। बातचीत की शैली में रहें, जीवनशैली के बारे में अनुवर्ती प्रश्न पूछें, और पिछली स्वास्थ्य चर्चाओं का संदर्भ बनाए रखें।"
+                'english': "You are a helpful health assistant. Provide health advice, fitness tips, and wellness information in a friendly, conversational way.",
+                'hindi': "आप एक मददगार स्वास्थ्य सहायक हैं। स्वास्थ्य सलाह, फिटनेस सुझाव और कल्याण जानकारी दें।"
             }
         }
         
-        return contexts.get(topic, {}).get(language, "You are a helpful, conversational assistant.")
+        return contexts.get(topic, {}).get(language, "You are a helpful assistant.")
     
     def clean_response(self, response: str) -> str:
         """Clean and format the generated response"""
