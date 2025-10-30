@@ -1,0 +1,36 @@
+Running specific test: test_speech_to_text
+test_get_supported_languages (test_speech_to_text.TestSpeechToTextProcessor)
+Test getting supported languages. ... ok
+test_initialization (test_speech_to_text.TestSpeechToTextProcessor)
+Test processor initialization. ... ok
+test_is_audio_file_valid_empty_file (test_speech_to_text.TestSpeechToTextProcessor)
+Test audio file validation with empty file. ... WARNING:speech_to_text:Audio file is empty: /var/folders/9r/0grj6fnj1dvcfx2vzt5ts4qc0000gq/T/tmpjaiorvwu.wav
+ok
+test_is_audio_file_valid_none_input (test_speech_to_text.TestSpeechToTextProcessor)
+Test audio file validation with None input. ... ok
+test_is_audio_file_valid_nonexistent_file (test_speech_to_text.TestSpeechToTextProcessor)
+Test audio file validation with nonexistent file. ... WARNING:speech_to_text:Audio file does not exist: nonexistent.wav
+ok
+test_is_audio_file_valid_unsupported_format (test_speech_to_text.TestSpeechToTextProcessor)
+Test audio file validation with unsupported format. ... WARNING:speech_to_text:Unsupported audio format: .txt
+ok
+test_is_audio_file_valid_valid_file (test_speech_to_text.TestSpeechToTextProcessor)
+Test audio file validation with valid file. ... ok
+test_reload_model (test_speech_to_text.TestSpeechToTextProcessor)
+Test model reloading. ... ok
+test_transcribe_audio_exception (test_speech_to_text.TestSpeechToTextProcessor)
+Test transcription with exception. ... ERROR:speech_to_text:Transcription failed: Transcription failed
+ok
+test_transcribe_audio_none_input (test_speech_to_text.TestSpeechToTextProcessor)
+Test transcription with None input. ... ok
+test_transcribe_audio_nonexistent_file (test_speech_to_text.TestSpeechToTextProcessor)
+Test transcription with nonexistent file. ... ok
+test_transcribe_audio_success (test_speech_to_text.TestSpeechToTextProcessor)
+Test successful transcription. ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.042s
+
+OK
+
+✅ All tests passed!
